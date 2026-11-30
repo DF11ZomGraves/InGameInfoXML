@@ -198,13 +198,6 @@ public abstract class TagMisc extends Tag {
 		}
 	}
 
-	public static class MCPVersion extends TagMisc {
-		@Override
-		public String getValue() {
-			return SharedConstants.getCurrentVersion().getName();
-		}
-	}
-
 	public static class ModsTotal extends TagMisc {
 		@Override
 		public String getValue() {
@@ -251,7 +244,6 @@ public abstract class TagMisc extends Tag {
 		TagRegistry.INSTANCE.register(new FabricVersion().setName("fabricversion"));
 		TagRegistry.INSTANCE.register(new FPS().setName("fps"));
 		TagRegistry.INSTANCE.register(new JavaVersion().setName("javaversion"));
-		TagRegistry.INSTANCE.register(new MCPVersion().setName("mcpversion"));
 		TagRegistry.INSTANCE.register(new MemoryFree().setName("memfree"));
 		TagRegistry.INSTANCE.register(new MemoryMaximum().setName("memmax"));
 		TagRegistry.INSTANCE.register(new MemoryTotal().setName("memtotal"));
