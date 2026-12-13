@@ -29,9 +29,6 @@ type
   end;
 
   TcxGridViewHelper = class
-    class procedure SetTitleAlignment(AGridView: TcxGridDBTableView;
-      AAlignHorz: TAlignment; AAlignVert: TcxAlignmentVert = vaTop);
-    class procedure DeleteAllColumns(AGridView: TcxGridDBTableView);
     class procedure CreateFields(AFieldPropertiesRec: TcxFieldPropertiesRec; AMappingRec: TDBFieldMappingRec);
   end;
 
@@ -46,7 +43,7 @@ begin
     Add('Database=' + ADBFileName);
     Add('DriverID=MSAcc');
   end;
-  with AConnection, FormatOptions do begin
+  with AConnection do begin
     Connected := True;
     Open;
   end;
@@ -133,26 +130,5 @@ begin
     EndUpdate;
   end;
 end;
-
-class procedure TcxGridViewHelper.DeleteAllColumns(AGridView: TcxGridDBTableView);
-begin
-  with AGridView do
-    while ColumnCount > 0 do
-      Columns[0].Destroy;
-end;
-
-class procedure TcxGridViewHelper.SetTitleAlignment(AGridView: TcxGridDBTableView;
-  AAlignHorz: TAlignment; AAlignVert: TcxAlignmentVert);
-var
-  i: Integer;
-begin
-  with AGridView do
-    for i := 0 to ColumnCount - 1 do
-      with Columns[i] do begin
-        HeaderAlignmentHorz := AAlignHorz;
-        HeaderAlignmentVert := AAlignVert;
-      end;
-end;
-
 
 end.
