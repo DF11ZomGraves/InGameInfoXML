@@ -10,7 +10,8 @@ uses
   cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator, DB, cxDBData,
   cxGridLevel, cxClasses, cxGridCustomView, cxGridCustomTableView,
   cxGridTableView, cxGridDBTableView, cxGrid, cxTextEdit, cxMaskEdit,
-  cxDropDownEdit, dxLayoutControl;
+  cxDropDownEdit, dxLayoutControl, dxLayoutControlAdapters, Menus,
+  StdCtrls, cxButtons;
 
 type
   TfrmMain = class(TForm)
@@ -28,11 +29,17 @@ type
     cxStyleRepository1: TcxStyleRepository;
     cxStyle1: TcxStyle;
     cxStyle2: TcxStyle;
+    cxButton1: TcxButton;
+    dxLayoutControl1Item4: TdxLayoutItem;
+    cxButton2: TcxButton;
+    dxLayoutControl1Item5: TdxLayoutItem;
     procedure FormCreate(Sender: TObject);
     procedure cxComboBoxMCVerPropertiesChange(Sender: TObject);
     procedure cxGrid1DBTableView1ColumnPosChanged(Sender: TcxGridTableView;
       AColumn: TcxGridColumn);
     procedure FormShow(Sender: TObject);
+    procedure cxButton1Click(Sender: TObject);
+    procedure cxButton2Click(Sender: TObject);
   private
     { Private declarations }
     procedure ExpandTable;
@@ -50,6 +57,18 @@ uses
   dm_DB, U_DBUtilsFireDAC;
 
 {$R *.dfm}
+
+procedure TfrmMain.cxButton1Click(Sender: TObject);
+begin
+  if DataSetConnected then
+    ExpandTable;
+end;
+
+procedure TfrmMain.cxButton2Click(Sender: TObject);
+begin
+  if DataSetConnected then
+    cxGrid1DBTableView1.DataController.Groups.FullCollapse;
+end;
 
 procedure TfrmMain.cxComboBoxMCVerPropertiesChange(Sender: TObject);
 var

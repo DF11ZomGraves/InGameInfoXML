@@ -50,10 +50,10 @@ object frmMain: TfrmMain
     end
     object cxGrid1: TcxGrid
       Left = 10
-      Top = 37
+      Top = 41
       Width = 250
       Height = 200
-      TabOrder = 2
+      TabOrder = 4
       object cxGrid1DBTableView1: TcxGridDBTableView
         Navigator.Buttons.CustomButtons = <>
         FilterBox.Visible = fvNever
@@ -85,6 +85,24 @@ object frmMain: TfrmMain
       object cxGrid1Level1: TcxGridLevel
         GridView = cxGrid1DBTableView1
       end
+    end
+    object cxButton1: TcxButton
+      Left = 1098
+      Top = 10
+      Width = 75
+      Height = 25
+      Caption = 'E&xpand All'
+      TabOrder = 2
+      OnClick = cxButton1Click
+    end
+    object cxButton2: TcxButton
+      Left = 1179
+      Top = 10
+      Width = 75
+      Height = 25
+      Caption = 'Co&llapse All'
+      TabOrder = 3
+      OnClick = cxButton2Click
     end
     object dxLayoutControl1Group_Root: TdxLayoutGroup
       AlignHorz = ahParentManaged
@@ -120,6 +138,22 @@ object frmMain: TfrmMain
       LayoutDirection = ldHorizontal
       Index = 0
       AutoCreated = True
+    end
+    object dxLayoutControl1Item4: TdxLayoutItem
+      Parent = dxLayoutControl1Group1
+      AlignHorz = ahRight
+      CaptionOptions.Visible = False
+      Control = cxButton1
+      ControlOptions.ShowBorder = False
+      Index = 2
+    end
+    object dxLayoutControl1Item5: TdxLayoutItem
+      Parent = dxLayoutControl1Group1
+      AlignHorz = ahRight
+      CaptionOptions.Visible = False
+      Control = cxButton2
+      ControlOptions.ShowBorder = False
+      Index = 3
     end
   end
   object cxStyleRepository1: TcxStyleRepository
