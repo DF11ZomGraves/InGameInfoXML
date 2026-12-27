@@ -185,7 +185,24 @@ public abstract class TagNearbyPlayer extends Tag {
 			}
 			return "-1";
 		}
-		
+	}
+	
+	public static class Ping extends TagNearbyPlayer {
+		public Ping(int index) {
+			super(index);
+		}
+
+		@Override
+		public String getValue() {
+			updateNearbyPlayers();
+			int ping = -1;
+			if (nearbyPlayers.length > this.index) {
+				final PlayerInfo playerInfo = minecraft.getConnection()
+						.getPlayerInfo(nearbyPlayers[this.index].getUUID());
+				ping = playerInfo.getLatency();
+			}
+			return String.valueOf(ping);
+		}
 	}
 
 	public static void register() {
@@ -196,6 +213,7 @@ public abstract class TagNearbyPlayer extends Tag {
 			TagRegistry.INSTANCE.register(new Health(i).setName("nearbyplayerhealth"));
 			TagRegistry.INSTANCE.register(new MaxHealth(i).setName("nearbyplayermaxhealth"));
 			TagRegistry.INSTANCE.register(new Absorption(i).setName("nearbyplayerabsorption"));
+			TagRegistry.INSTANCE.register(new Ping(i).setName("nearbyplayerping"));
 		}
 	}
 
