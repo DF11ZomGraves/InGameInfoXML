@@ -183,7 +183,27 @@ public abstract class TagNearbyPlayer extends Tag {
 			}
 			return "-1";
 		}
-		
+	}
+	
+	public static class Ping extends TagNearbyPlayer {
+		public Ping(int index) {
+			super(index);
+		}
+
+		@Override
+		public String getValue() {
+			updateNearbyPlayers();
+			int ping = -1;
+			if (nearbyPlayers.length > this.index) {
+				try {
+					final NetworkPlayerInfo playerInfo = minecraft.getConnection()
+						.getPlayerInfo(nearbyPlayers[this.index].getUniqueID());
+					ping = playerInfo.getResponseTime();
+				} catch (final Exception e) {
+				}
+			}
+			return String.valueOf(ping);
+		}
 	}
 
 	public static void register() {
