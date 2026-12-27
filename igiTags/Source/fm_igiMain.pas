@@ -1,4 +1,4 @@
-unit fm_Main;
+unit fm_igiMain;
 
 interface
 

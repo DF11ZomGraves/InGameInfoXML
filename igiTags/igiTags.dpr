@@ -2,7 +2,7 @@ program igiTags;
 
 uses
   Forms,
-  fm_Main in 'Source\fm_Main.pas' {frmMain},
+  fm_igiMain in 'Source\fm_igiMain.pas' {frmMain},
   dm_DB in 'Source\dm_DB.pas' {dmDB: TDataModule},
   U_DBUtilsFireDAC in 'Source\U_DBUtilsFireDAC.pas';
 
