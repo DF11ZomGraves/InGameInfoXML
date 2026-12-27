@@ -197,9 +197,12 @@ public abstract class TagNearbyPlayer extends Tag {
 			updateNearbyPlayers();
 			int ping = -1;
 			if (nearbyPlayers.length > this.index) {
-				final PlayerInfo playerInfo = minecraft.getConnection()
-						.getPlayerInfo(nearbyPlayers[this.index].getUUID());
-				ping = playerInfo.getLatency();
+				try {
+					final PlayerInfo playerInfo = minecraft.getConnection()
+							.getPlayerInfo(nearbyPlayers[this.index].getUUID());
+					ping = playerInfo.getLatency();
+				} catch (final Exception e) {
+				}
 			}
 			return String.valueOf(ping);
 		}
